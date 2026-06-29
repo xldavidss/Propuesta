@@ -1,0 +1,259 @@
+/* ============================================================
+   style.css — Reset + estilos globales
+   ============================================================ */
+
+/* ── Reset moderno ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-light);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image: var(--gradient-hero);
+  line-height: var(--leading-normal);
+  overflow: hidden;
+  height: 100dvh;
+  width: 100vw;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.back-btn {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  z-index: var(--z-content);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 9, 16, 0.72);
+  color: var(--color-gold-light);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 1.1rem;
+  transition: transform var(--duration-fast) var(--ease-smooth), background var(--duration-fast) var(--ease-smooth);
+}
+
+.back-btn:hover,
+.back-btn:focus-visible {
+  transform: translateY(-1px) scale(1.02);
+  background: rgba(15, 15, 22, 0.88);
+}
+
+/* ── Canvas de partículas global ── */
+#particles-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+  pointer-events: none;
+}
+
+/* ============================================================
+   SCREENS — sistema de navegación por pantallas
+   ============================================================ */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  z-index: var(--z-content);
+
+  /* Oculta por defecto */
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(30px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out-expo),
+    transform var(--duration-slow) var(--ease-out-expo);
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+
+.screen.exit {
+  opacity: 0;
+  transform: translateY(-30px);
+}
+
+/* ============================================================
+   CHAPTER — estructura común de capítulos
+   ============================================================ */
+.chapter {
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* Enable momentum scrolling on iOS */
+  -webkit-overflow-scrolling: touch;
+  /* Prevent scroll chaining / overscroll on modern browsers */
+  overscroll-behavior: contain;
+  justify-content: flex-start;
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-20);
+  gap: var(--space-8);
+}
+
+.chapter__header {
+  text-align: center;
+  width: 100%;
+}
+
+.chapter__eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-3);
+}
+
+.chapter__title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-light);
+  color: var(--color-text);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+
+.chapter__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.chapter__next,
+.chapter__back {
+  align-self: center;
+}
+
+.chapter__next--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+  padding: var(--space-4) var(--space-8);
+  transition: all var(--duration-normal) var(--ease-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Primario — dorado */
+.btn--primary {
+  background: var(--gradient-gold);
+  color: var(--color-bg);
+  box-shadow: var(--shadow-gold);
+}
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 40px rgba(201, 169, 110, 0.45);
+}
+.btn--primary:active {
+  transform: scale(0.97);
+}
+
+/* Ghost — transparente con borde */
+.btn--ghost {
+  background: transparent;
+  color: var(--color-gold-light);
+  border: 1px solid var(--color-gold-dim);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  background: rgba(201, 169, 110, 0.1);
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  transform: translateY(-1px);
+}
+
+/* Sí */
+.btn--yes {
+  background: var(--gradient-rose);
+  color: var(--color-white);
+  box-shadow: var(--shadow-rose);
+  font-size: var(--text-lg);
+  padding: var(--space-5) var(--space-12);
+}
+.btn--yes:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 50px rgba(224, 122, 143, 0.5);
+}
+
+/* No — se escapa */
+.btn--no {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  padding: var(--space-3) var(--space-6);
+  transition: all var(--duration-fast) linear;
+  position: absolute;
+}
+
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.text-gold  { color: var(--color-gold); }
+.text-rose  { color: var(--color-rose); }
+.text-muted { color: var(--color-text-muted); }
+

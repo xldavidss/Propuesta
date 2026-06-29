@@ -1,0 +1,149 @@
+/* ============================================================
+   pages/chapter1.css — Galería de polaroids
+   ============================================================ */
+
+#chapter-1 {
+  background: radial-gradient(ellipse 100% 80% at 50% 100%, #120a28 0%, var(--color-bg) 70%);
+}
+
+/* ── Galería ── */
+.polaroid-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  padding: var(--space-4) 0;
+}
+
+/* ── Tarjeta polaroid ── */
+.polaroid {
+  background: #f7f2e8;      /* Blanco cálido tipo polaroid real */
+  padding: var(--space-4) var(--space-4) var(--space-8);
+  border-radius: 2px;
+  box-shadow:
+    0 4px 8px rgba(0,0,0,0.3),
+    0 12px 32px rgba(0,0,0,0.4);
+  width: min(280px, 80vw);
+  transform: rotate(var(--tilt, 0deg));
+  animation: polaroidAppear 0.7s var(--ease-bounce) var(--appear-delay, 0s) both;
+  position: relative;
+  cursor: default;
+  transition: transform var(--duration-normal) var(--ease-bounce),
+              box-shadow var(--duration-normal) var(--ease-smooth);
+}
+
+.polaroid:hover,
+.polaroid:focus-within {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow:
+    0 8px 16px rgba(0,0,0,0.35),
+    0 20px 50px rgba(0,0,0,0.45),
+    var(--shadow-gold);
+  z-index: 2;
+}
+
+/* Imagen dentro del polaroid */
+.polaroid__img-wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #d4cfc5;       /* Placeholder gris cálido */
+  position: relative;
+}
+
+.polaroid__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--duration-slow) var(--ease-smooth);
+}
+
+.polaroid:hover .polaroid__img {
+  transform: scale(1.04);
+}
+
+/* Placeholder cuando no hay foto */
+.polaroid__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: #b0a898;
+  background: linear-gradient(135deg, #c8c0b0 0%, #ddd5c5 100%);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Caption bajo la imagen */
+.polaroid__caption {
+  font-family: 'Caveat', cursive, var(--font-display);
+  /* Fallback a display si no cargó Caveat */
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-sm);
+  color: #3a3530;
+  text-align: center;
+  margin-top: var(--space-4);
+  line-height: var(--leading-snug);
+  padding: 0 var(--space-2);
+}
+
+.chapter1-media {
+  width: min(560px, 92vw);
+  margin: var(--space-6) auto 0;
+}
+
+.chapter1-media__card {
+  background: rgba(255,255,255,0.072);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.chapter1-media__video {
+  width: 100%;
+  border-radius: var(--radius-md);
+  display: block;
+  background: linear-gradient(135deg, #09070f 0%, #1a1027 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+.chapter1-media__caption {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  text-align: center;
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+}
+
+/* Detalle: cinta adhesiva decorativa en alterna */
+.polaroid:nth-child(odd)::before,
+.polaroid:nth-child(even)::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(var(--tape-rot, -2deg));
+  width: 50px;
+  height: 18px;
+  background: rgba(255, 240, 160, 0.55);
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+.polaroid:nth-child(even)::after {
+  --tape-rot: 2deg;
+}
+
+/* Variaciones de inclinación (asignadas desde JS) */
+.polaroid[data-tilt="left-1"]  { --tilt: -3deg;  }
+.polaroid[data-tilt="left-2"]  { --tilt: -6deg;  }
+.polaroid[data-tilt="right-1"] { --tilt:  3deg;  }
+.polaroid[data-tilt="right-2"] { --tilt:  5deg;  }
+.polaroid[data-tilt="none"]    { --tilt:  0deg;  }

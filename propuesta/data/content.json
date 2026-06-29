@@ -1,0 +1,137 @@
+{
+  "intro": {
+    "title": "Hola, MAILOV 💕",
+    "subtitle": "Este es un pequeño regalo que preparé para ti.",
+    "hint": "TE AMO con todo mi corazón, y quiero que sepas que cada momento contigo es un tesoro"
+  },
+  "music": {
+    "src": "assets/music/song.mp3",
+    "playlist": [
+      "assets/music/song1.mp3",
+      "assets/music/song.mp3",
+      "assets/music/song3.mp3",
+      "assets/music/song4.mp3"
+    ],
+    "autoplay": true
+  },
+  "gallery": [
+    {
+      "image": "assets/images/image1.jpeg",
+      "text": "Tus ojos como Zafiros"
+    },
+    {
+      "image": "assets/images/image2.jpeg",
+      "text": "Las risas sin sentido que compartimos"
+    },
+    {
+      "image": "assets/images/image3.jpeg",
+      "text": "Los momentos que me hacen sentir vivo a tu lado"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "En alguna fecha del 2023",
+      "title": "Nuestro primer encuentro",
+      "desc": "Nunca imaginé que una simple conversación cambiaría mi vida, pero lo hizo y gracias por los 500 pesos amor jaja",
+      "image": "assets/images/image4.png"
+    },
+    {
+      "date": "01 Dic 2025, Aprox",
+      "title": "Nuestro primer reencuentro definitivo",
+      "desc": "En ese momento supe que quería que fueras parte de mi vida para siempre.",
+      "image": "assets/images/image5.jpg"
+    },
+    {
+      "date": "31 Dic 2025",
+      "title": "El mejor regalo de fin de año fuiste tú",
+      "desc": "Desde ese día, cada momento contigo ha sido un regalo que atesoro profundamente.",
+      "image": "assets/images/image6.jpg"
+    }
+  ],
+  "letter": "Desde que llegaste, todo tiene más sentido.\n\nCada risa contigo, cada conversación tarde, cada mirada… me recuerdan lo afortunado que soy.\n\nNo quiero que esto sea solo un recuerdo bonito.\nQuiero construir muchos más contigo.",
+  "reasons": [
+    { "emoji": "😊", "text": "Tu risa cuando algo te hace gracia es un regalo divino" },
+    { "emoji": "🌙", "text": "El modo en el que me alientas cuando no puedo más" },
+    { "emoji": "✨", "text": "Que brillas incluso en los días grises" },
+    { "emoji": "💕", "text": "La forma en que me miras con esos ojos tan preciosos" },
+    { "emoji": "☕", "text": "Nuestras conversaciones sin sentido que me hacen reír" },
+    { "emoji": "💫", "text": "Que contigo todo se siente fácil, todo se siente ameno, todo se siente perfecto" }
+  ],
+  "poetry": [
+    "Si fueras un día de la semana, serías *domingo*.",
+    "Si fueras un lugar, serías *donde siempre quiero estar*.",
+    "Si fueras una canción, serías *YOKO de Alvaro Diaz*.",
+    "Si fueras un recuerdo, serías *mi favorito*.",
+    "Y si me preguntas por qué hice todo esto…\nes porque *contigo quiero todo, quiero el mundo contigo, porque tu eres mi mundo*."
+  ],
+  "promises": [
+    {
+      "icon": "🌹",
+      "title": "Escucharte siempre",
+      "text": "En los días buenos y en los difíciles, quiero ser tu lugar seguro."
+    },
+    {
+      "icon": "🌟",
+      "title": "Celebrarte",
+      "text": "Cada logro tuyo me llena de orgullo, porque te mereces lo mejor."
+    },
+    {
+      "icon": "🏡",
+      "title": "Alentarte cuando lo necesites",
+      "text": "Sé que no siempre será fácil, pero quiero estar a tu lado en cada paso del camino."
+    }
+  ],
+  "musicChapter": {
+    "title": "Canciones que me recuerdan a ti",
+    "subtitle": "Cada una tiene un pedacito de lo que siento cuando pienso en ti.",
+    "tracks": [
+      {
+        "title": "YOKO",
+        "artist": "Alvaro Díaz",
+        "description": "Una canción que suena a esos momentos en los que todo se vuelve más bonito solo por tu presencia.",
+        "cover": "assets/images/yoko.jpg",
+        "audio": "assets/music/song.mp3"
+      },
+      {
+        "title": "Inarow62",
+        "artist": "Alvaro Díaz",
+        "description": "Como un recuerdo que sigue vivo en mi pecho, suave, intenso y lleno de nostalgia hermosa.",
+        "cover": "assets/images/inarow62.avif",
+        "audio": "assets/music/song1.mp3"
+      },
+      {
+        "title": "Alma Dinamita",
+        "artist": "Wos",
+        "description": "Esa mezcla de fuerza y ternura que me hace pensar en todo lo que siento cuando te tengo cerca.",
+        "cover": "assets/images/almadinamita.jpg",
+        "audio": "assets/music/song3.mp3"
+      },
+      {
+        "title": "M.A.I",
+        "artist": "Milo J",
+        "description": "Una canción que me recuerda a la calma, al brillo y a ese sentimiento que no se puede explicar con palabras.",
+        "cover": "assets/images/mai.jpg",
+        "audio": "assets/music/song4.mp3"
+      }
+    ]
+  },
+  "proposal": {
+    "prelude": "Llegó el momento",
+    "title": "¿Quieres ser mi novia?",
+    "letter": "No hay palabras suficientes para lo que siento. Solo sé que quiero despertar contigo en mis planes, en mis días y en mi vida, ya llegará el momento en que vivamos juntos y construyamos un hogar lleno de amor, risas y sueños compartidos. Quiero que seas mi compañera de vida, mi confidente y mi amor eterno.",
+    "yes": "Sí ❤️",
+    "no": "No",
+    "noMessages": [
+      "Esa opción no existe 💕",
+      "¿Segura? Piénsalo cuchurrumin",
+      "El universo dice que no es la respuesta correcta 💖",
+      "Creo que ya sabes la respuesta…"
+    ],
+    "noGoneHint": "Parece que solo queda una opción… 💕"
+  },
+  "celebration": {
+    "title": "Sabía que dirías que sí!",
+    "subtitle": "Gracias por decir que sí admv. Este es la continuación de algo hermoso que quiero construir contigo, día a día.",
+    "signature": "Con todo mi amor, para siempre tuyo."
+  }
+}

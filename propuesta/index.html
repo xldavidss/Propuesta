@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a14" />
+  <meta name="description" content="Algo especial, solo para ti." />
+  <title>Para ti ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/components/loader.css" />
+  <link rel="stylesheet" href="css/components/nav.css" />
+  <link rel="stylesheet" href="css/components/audio.css" />
+  <link rel="stylesheet" href="css/components/chapter1.css" />
+  <link rel="stylesheet" href="css/components/chapter2.css" />
+  <link rel="stylesheet" href="css/components/chapter3.css" />
+  <link rel="stylesheet" href="css/components/chapter4.css" />
+  <link rel="stylesheet" href="css/components/chapter5.css" />
+  <link rel="stylesheet" href="css/components/chapter6.css" />
+  <link rel="stylesheet" href="css/components/chapter7.css" />
+  <link rel="stylesheet" href="css/components/music-chapter.css" />
+</head>
+<body>
+
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <audio id="bg-music" loop preload="auto">
+    <source id="bg-music-source" src="" type="audio/mpeg" />
+  </audio>
+
+  <div class="audio-control" id="audio-control" aria-label="Control de música">
+    <button class="audio-control__btn" id="btn-audio" type="button" aria-label="Reproducir música">
+      <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden>
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+      </svg>
+    </button>
+    <span class="audio-control__hint">Toca para pausar o reanudar</span>
+  </div>
+
+  <nav class="progress-nav" id="progress-nav" aria-label="Progreso">
+    <span class="progress-dot" data-screen="chapter-1" aria-hidden="true"></span>
+    <span class="progress-dot" data-screen="chapter-2" aria-hidden="true"></span>
+    <span class="progress-dot" data-screen="chapter-3" aria-hidden="true"></span>
+    <span class="progress-dot" data-screen="chapter-4" aria-hidden="true"></span>
+    <span class="progress-dot" data-screen="chapter-5" aria-hidden="true"></span>
+    <span class="progress-dot" data-screen="chapter-6" aria-hidden="true"></span>
+    <span class="progress-dot" data-screen="chapter-6-5" aria-hidden="true"></span>
+    <span class="progress-dot" data-screen="chapter-7" aria-hidden="true"></span>
+  </nav>
+
+  <!-- Loader -->
+  <section id="loader" class="screen active" aria-label="Introducción">
+    <div class="loader__inner">
+      <p class="loader__subtitle" id="loader-subtitle">Hay algo que quiero decirte…</p>
+      <h1 class="loader__title" id="loader-title">Hola, amor ❤️</h1>
+      <p class="loader__hint" id="loader-hint">Ponte cómoda y sube el volumen.</p>
+      <button id="btn-start" class="btn btn--primary" type="button">Comenzar</button>
+    </div>
+  </section>
+
+  <!-- Capítulo 1 — Galería -->
+  <section id="chapter-1" class="screen chapter" aria-label="Capítulo 1: Nuestro inicio">
+    <div class="chapter__header">
+      <span class="chapter__eyebrow">Capítulo 1</span>
+      <h2 class="chapter__title">Momentos nuestros</h2>
+    </div>
+    <div class="polaroid-gallery" id="polaroid-gallery"></div>
+
+    <div class="chapter1-media">
+      <div class="chapter1-media__card">
+        <video class="chapter1-media__video" controls preload="metadata" poster="assets/images/image1.jpeg" playsinline>
+          <source src="assets/videos/video1.mp4" type="video/mp4" />
+          Tu navegador no soporta este video.
+        </video>
+        <p class="chapter1-media__caption">Un recuerdo en movimiento para este inicio</p>
+      </div>
+    </div>
+
+    <div class="chapter__actions">
+      <button class="btn btn--ghost chapter__next" type="button" data-next="chapter-2">Seguir →</button>
+      <button class="btn btn--ghost chapter__back" id="btn-back" type="button" aria-label="Volver atrás">← Volver</button>
+    </div>
+  </section>
+
+  <!-- Capítulo 2 — Timeline -->
+  <section id="chapter-2" class="screen chapter" aria-label="Capítulo 2: Nuestros momentos">
+    <div class="chapter__header">
+      <span class="chapter__eyebrow">Capítulo 2</span>
+      <h2 class="chapter__title">Nuestros momentos</h2>
+    </div>
+    <div class="timeline" id="timeline"></div>
+    <div class="chapter__actions">
+      <button class="btn btn--ghost chapter__next" type="button" data-next="chapter-3">Seguir →</button>
+      <button class="btn btn--ghost chapter__back" id="btn-back-2" type="button" aria-label="Volver atrás">← Volver</button>
+    </div>
+  </section>
+
+  <!-- Capítulo 3 — Carta -->
+  <section id="chapter-3" class="screen chapter" aria-label="Capítulo 3: Lo que siento">
+    <div class="chapter__header">
+      <span class="chapter__eyebrow">Capítulo 3</span>
+      <h2 class="chapter__title">Lo que siento</h2>
+    </div>
+    <div class="typewriter-stage">
+      <p class="typewriter-text" id="typewriter-text" aria-live="polite"></p>
+      <span class="typewriter-cursor" id="typewriter-cursor" aria-hidden="true">|</span>
+    </div>
+    <div class="hearts-container" id="hearts-container" aria-hidden="true"></div>
+    <div class="chapter__actions">
+      <button class="btn btn--ghost chapter__next chapter__next--hidden" type="button" data-next="chapter-4" id="chapter3-next">Seguir →</button>
+      <button class="btn btn--ghost chapter__back" id="btn-back-3" type="button" aria-label="Volver atrás">← Volver</button>
+    </div>
+  </section>
+
+  <!-- Capítulo 4 — Razones -->
+  <section id="chapter-4" class="screen chapter" aria-label="Capítulo 4: Cosas que amo de ti">
+    <div class="chapter__header">
+      <span class="chapter__eyebrow">Capítulo 4</span>
+      <h2 class="chapter__title">Cosas que amo de ti</h2>
+    </div>
+    <p class="reasons-hint">Toca cada tarjeta</p>
+    <div class="reasons-grid" id="reasons-grid"></div>
+    <div class="chapter__actions">
+      <button class="btn btn--ghost chapter__next chapter__next--hidden" type="button" data-next="chapter-5" id="chapter4-next">Seguir →</button>
+      <button class="btn btn--ghost chapter__back" id="btn-back-4" type="button" aria-label="Volver atrás">← Volver</button>
+    </div>
+  </section>
+
+  <!-- Capítulo 5 — Metáforas -->
+  <section id="chapter-5" class="screen chapter" aria-label="Capítulo 5: Contigo es diferente">
+    <div class="chapter__header">
+      <span class="chapter__eyebrow">Capítulo 5</span>
+      <h2 class="chapter__title">Contigo es diferente</h2>
+    </div>
+    <div class="poetry-stage" id="poetry-stage"></div>
+    <div class="chapter__actions">
+      <button class="btn btn--ghost chapter__next chapter__next--hidden" type="button" data-next="chapter-6" id="chapter5-next">Seguir →</button>
+      <button class="btn btn--ghost chapter__back" id="btn-back-5" type="button" aria-label="Volver atrás">← Volver</button>
+    </div>
+  </section>
+
+  <!-- Capítulo 6 — Promesas -->
+  <section id="chapter-6" class="screen chapter" aria-label="Capítulo 6: Lo que te prometo">
+    <div class="chapter__header">
+      <span class="chapter__eyebrow">Capítulo 6</span>
+      <h2 class="chapter__title">Lo que te prometo</h2>
+    </div>
+    <div class="promises-list" id="promises-list"></div>
+    <div class="chapter__actions">
+      <button class="btn btn--ghost chapter__next chapter__next--hidden" type="button" data-next="chapter-6-5" id="chapter6-next">Seguir →</button>
+      <button class="btn btn--ghost chapter__back" id="btn-back-6" type="button" aria-label="Volver atrás">← Volver</button>
+    </div>
+  </section>
+
+  <!-- Capítulo 6.5 — Canciones -->
+  <section id="chapter-6-5" class="screen chapter" aria-label="Capítulo 6.5: Canciones que me recuerdan a ti">
+    <div class="chapter__header">
+      <span class="chapter__eyebrow">Capítulo 6.5</span>
+      <h2 class="chapter__title" id="music-chapter-title">Canciones que me recuerdan a ti</h2>
+      <p class="chapter__subtitle" id="music-chapter-subtitle"></p>
+    </div>
+    <div class="music-chapter__grid" id="music-chapter-grid"></div>
+    <div class="chapter__actions">
+      <button class="btn btn--ghost chapter__next" type="button" data-next="chapter-7">Seguir →</button>
+      <button class="btn btn--ghost chapter__back" id="btn-back-6-5" type="button" aria-label="Volver atrás">← Volver</button>
+    </div>
+  </section>
+
+  <!-- Capítulo 7 — Propuesta final -->
+  <section id="chapter-7" class="screen chapter" aria-label="Capítulo 7: La pregunta">
+    <div class="orbit-ring" id="orbit-ring" aria-hidden="true"></div>
+
+    <div class="chapter__header">
+      <span class="chapter__eyebrow">Capítulo 7</span>
+      <h2 class="chapter__title">La pregunta</h2>
+    </div>
+
+    <div class="finale">
+      <p class="finale__prelude" id="finale-prelude">Llegó el momento</p>
+      <p class="finale__letter" id="finale-letter"></p>
+      <h3 class="finale__question" id="finale-question"></h3>
+
+      <div class="finale__arena" id="finale-arena">
+        <div class="finale__buttons" id="finale-buttons">
+          <button class="btn btn--yes" type="button" id="btn-yes">Sí ❤️</button>
+          <button class="btn btn--no" type="button" id="btn-no">No</button>
+        </div>
+      </div>
+
+      <p class="finale__hint" id="finale-hint">Parece que solo queda una opción… 💕</p>
+    </div>
+  </section>
+
+  <!-- Celebración -->
+  <section id="celebration" class="screen" aria-label="Celebración">
+    <div class="confetti-container" id="confetti-container" aria-hidden="true"></div>
+    <div class="celebration__inner">
+      <div class="celebration__emoji" aria-hidden="true">💕</div>
+      <h2 class="celebration__title" id="celebration-title">¡Te quiero!</h2>
+      <p class="celebration__subtitle" id="celebration-subtitle"></p>
+      <p class="celebration__signature" id="celebration-signature"></p>
+    </div>
+  </section>
+
+  <script src="js/particles.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/typewriter.js"></script>
+  <script src="js/reasons.js"></script>
+  <script src="js/poetry.js"></script>
+  <script src="js/promises.js"></script>
+  <script src="js/proposal.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

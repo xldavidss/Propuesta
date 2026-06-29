@@ -1,0 +1,286 @@
+/* ============================================================
+   chapter7.css — Propuesta final cinematográfica
+   ============================================================ */
+
+#chapter-7 {
+  background: radial-gradient(ellipse 100% 80% at 50% 20%, #2a1035 0%, #0a0a14 60%);
+  text-align: center;
+  overflow: hidden;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+#chapter-7 .chapter__header {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Anillo orbital de corazones ── */
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(340px, 85vw);
+  height: min(340px, 85vw);
+  transform: translate(-50%, -55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orbit-heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 1.1rem;
+  opacity: 0.5;
+  animation: orbitPhoto var(--orbit-dur, 12s) linear infinite;
+  transform-origin: center;
+  --orbit-r: min(150px, 38vw);
+  --orbit-start: var(--orbit-angle, 0deg);
+}
+
+/* ── Escena de propuesta ── */
+.finale {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: 540px;
+  padding: var(--space-4);
+}
+
+.finale__prelude {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  opacity: 0;
+}
+
+.finale__letter {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-style: italic;
+  font-weight: var(--weight-light);
+  color: var(--color-text-muted);
+  line-height: var(--leading-loose);
+  max-width: 400px;
+  opacity: 0;
+}
+
+.finale__question {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6vw, var(--text-4xl));
+  font-weight: var(--weight-light);
+  color: var(--color-text);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  opacity: 0;
+  text-shadow: 0 0 60px rgba(224, 122, 143, 0.3);
+}
+
+.finale__question .heart-icon {
+  display: inline-block;
+  animation: heartBeat 1.4s ease-in-out infinite;
+}
+
+/* ── Arena de botones ── */
+.finale__arena {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+
+.finale__arena.is-ready {
+  opacity: 1;
+}
+
+.finale__buttons {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  width: 100%;
+  min-height: 200px;
+  z-index: 2;
+}
+
+#btn-yes {
+  position: relative;
+  z-index: 10;
+  transition: transform 0.5s var(--ease-bounce), box-shadow 0.5s ease;
+}
+
+#btn-yes.is-magnified {
+  transform: scale(1.15);
+  box-shadow: 0 0 60px rgba(224, 122, 143, 0.55), 0 0 100px rgba(201, 169, 110, 0.3);
+  animation: heartBeat 1.2s ease-in-out infinite;
+}
+
+#btn-no {
+  position: relative;
+  z-index: 5;
+  transition: none;
+  will-change: transform, left, top;
+}
+
+#btn-no.is-vanishing {
+  pointer-events: none;
+}
+
+/* Mensajes cuando intenta el No */
+.no-toast {
+  position: fixed;
+  z-index: var(--z-toast);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-rose-light);
+  background: rgba(20, 20, 42, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--color-rose-dim);
+  border-radius: var(--radius-full);
+  padding: var(--space-3) var(--space-5);
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+}
+
+.no-toast.is-show {
+  animation: toastPop 2.2s var(--ease-out-expo) forwards;
+}
+
+@keyframes toastPop {
+  0%   { opacity: 0; transform: translateY(8px) scale(0.9); }
+  12%  { opacity: 1; transform: translateY(0) scale(1); }
+  75%  { opacity: 1; transform: translateY(-4px) scale(1); }
+  100% { opacity: 0; transform: translateY(-16px) scale(0.95); }
+}
+
+/* Partículas del botón No al desintegrarse */
+.no-particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  pointer-events: none;
+  z-index: var(--z-toast);
+}
+
+.finale__hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  opacity: 0;
+  font-style: italic;
+}
+
+.finale.is-no-gone .finale__hint {
+  opacity: 1;
+  color: var(--color-gold-light);
+  animation: fadeIn 0.8s var(--ease-smooth) both;
+}
+
+/* Shake de pantalla */
+@keyframes screenShake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+#chapter-7.is-shaking {
+  animation: screenShake 0.4s ease;
+}
+
+/* ── Celebración ── */
+#celebration {
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, #2a1535 0%, var(--color-bg) 70%);
+  z-index: var(--z-modal);
+}
+
+.celebration__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  text-align: center;
+  padding: var(--space-6);
+}
+
+.celebration__emoji {
+  font-size: 5rem;
+  animation: heartBeat 1.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(224, 122, 143, 0.5));
+}
+
+.celebration__title {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-light);
+  color: var(--color-text);
+  line-height: var(--leading-tight);
+}
+
+.celebration__subtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  max-width: 360px;
+  line-height: var(--leading-loose);
+}
+
+.celebration__signature {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-style: italic;
+  color: var(--color-gold-light);
+  margin-top: var(--space-4);
+}
+
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: calc(var(--z-modal) + 1);
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  border-radius: 2px;
+  animation: confettiFall var(--fall-dur, 3s) var(--fall-delay, 0s) linear forwards;
+}
+
+/* Flash al decir que sí */
+.yes-flash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(224,122,143,0.4) 50%, transparent 70%);
+  z-index: calc(var(--z-modal) + 2);
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (max-width: 479px) {
+  .celebration__title {
+    font-size: var(--text-3xl);
+  }
+
+  .celebration__emoji {
+    font-size: 4rem;
+  }
+}

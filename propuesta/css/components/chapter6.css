@@ -1,0 +1,70 @@
+/* ============================================================
+   chapter6.css — Promesas
+   ============================================================ */
+
+#chapter-6 {
+  background: radial-gradient(ellipse 80% 55% at 50% 80%, #1a1028 0%, var(--color-bg) 70%);
+}
+
+.promises-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 480px;
+}
+
+.promise-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  opacity: 0;
+  transform: translateX(-24px);
+  transition:
+    opacity 0.6s var(--ease-out-expo),
+    transform 0.6s var(--ease-out-expo),
+    border-color var(--duration-normal) var(--ease-smooth);
+}
+
+.promise-item.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.promise-item:hover {
+  border-color: var(--color-gold-dim);
+}
+
+.promise-item__icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: rgba(201, 169, 110, 0.1);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-gold-dim);
+}
+
+.promise-item__body {
+  flex: 1;
+}
+
+.promise-item__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.promise-item__text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-loose);
+}

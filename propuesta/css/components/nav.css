@@ -1,0 +1,41 @@
+/* ============================================================
+   components/nav.css — Indicador de progreso entre capítulos
+   ============================================================ */
+
+.progress-nav {
+  position: fixed;
+  bottom: var(--space-6);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: var(--z-nav);
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-smooth);
+  max-width: calc(100vw - var(--space-8));
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.progress-nav.visible {
+  opacity: 1;
+}
+
+.progress-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-border);
+  transition: all var(--duration-normal) var(--ease-bounce);
+  flex-shrink: 0;
+}
+
+.progress-dot.active {
+  background: var(--color-gold);
+  transform: scale(1.4);
+  box-shadow: 0 0 8px rgba(201, 169, 110, 0.6);
+}
+
+.progress-dot.done {
+  background: var(--color-gold-dim);
+}

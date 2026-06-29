@@ -1,0 +1,68 @@
+/* ============================================================
+   chapter5.css — Metáforas poéticas
+   ============================================================ */
+
+#chapter-5 {
+  background: radial-gradient(ellipse 70% 50% at 30% 60%, #0e1a28 0%, var(--color-bg) 70%);
+}
+
+.poetry-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: 520px;
+  min-height: 280px;
+  padding: var(--space-4) 0;
+}
+
+.poetry-line {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 3.5vw, var(--text-xl));
+  font-weight: var(--weight-light);
+  font-style: italic;
+  color: var(--color-text);
+  text-align: center;
+  line-height: var(--leading-snug);
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+}
+
+.poetry-line.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.poetry-line em {
+  font-style: normal;
+  color: var(--color-gold-light);
+  font-weight: var(--weight-regular);
+}
+
+.poetry-line.is-visible em {
+  animation: shimmer 4s linear infinite;
+  background: linear-gradient(
+    90deg,
+    var(--color-gold) 0%,
+    var(--color-gold-light) 40%,
+    var(--color-rose-light) 60%,
+    var(--color-gold) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.poetry-glow {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 169, 110, 0.2) 0%, transparent 70%);
+  animation: pulse 3s ease-in-out infinite;
+  margin-bottom: var(--space-2);
+}

@@ -1,0 +1,141 @@
+/* ============================================================
+   responsive.css — Ajustes para mobile-first
+   Diseñado principalmente para celular (375-430px)
+   con soporte para pantallas más grandes
+   ============================================================ */
+
+/* ── Mobile base (< 480px) ── */
+@media (max-width: 479px) {
+  :root {
+    --text-3xl: 2.25rem;
+    --text-4xl: 2.75rem;
+    --text-5xl: 3.5rem;
+  }
+
+  body {
+    font-size: 16px;
+  }
+
+  .screen {
+    padding: max(var(--space-4), 16px) max(var(--space-4), 16px) calc(var(--space-6) + 16px);
+  }
+
+  .chapter {
+    padding-top: calc(var(--space-8) + 8px);
+    padding-bottom: calc(var(--space-16) + 24px);
+    gap: var(--space-6);
+  }
+
+  .chapter__title {
+    font-size: var(--text-2xl);
+    line-height: 1.15;
+  }
+
+  .btn {
+    min-height: 46px;
+    padding: var(--space-3) var(--space-6);
+  }
+
+  .btn--yes {
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--text-base);
+  }
+
+  .polaroid {
+    width: min(270px, 84vw);
+  }
+
+  .chapter1-media {
+    width: min(100%, 92vw);
+  }
+
+  .chapter1-media__card {
+    padding: var(--space-3);
+  }
+
+  .timeline {
+    width: min(100%, 100vw - 24px);
+  }
+
+  .timeline-item {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .timeline-item__date {
+    font-size: 0.68rem;
+    padding-right: 12px;
+  }
+
+  .timeline::before {
+    left: 84px;
+  }
+
+  .timeline-item__dot {
+    right: -6px;
+  }
+}
+
+/* ── Tablet (480px – 768px) ── */
+@media (min-width: 480px) and (max-width: 768px) {
+  :root {
+    --text-3xl: 2.5rem;
+  }
+}
+
+/* ── Desktop (> 768px) ── */
+@media (min-width: 769px) {
+  .chapter {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .chapter__title {
+    font-size: var(--text-4xl);
+  }
+
+  .polaroid-gallery {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-10);
+    max-width: 900px;
+  }
+}
+
+/* ── Pantallas muy pequeñas (< 360px) ── */
+@media (max-width: 359px) {
+  :root {
+    --text-2xl: 1.75rem;
+    --text-3xl: 2rem;
+  }
+
+  .btn {
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--text-xs);
+  }
+}
+
+/* ── Landscape en mobile ── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .screen {
+    padding: var(--space-4);
+  }
+
+  .chapter {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-12);
+  }
+}
+
+/* ── Soporte notch / safe areas ── */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .screen {
+    padding-left: max(var(--space-4), env(safe-area-inset-left));
+    padding-right: max(var(--space-4), env(safe-area-inset-right));
+    padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+  }
+  .chapter {
+    padding-bottom: calc(var(--space-20) + env(safe-area-inset-bottom));
+  }
+}
